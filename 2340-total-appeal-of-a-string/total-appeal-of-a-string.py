@@ -7,7 +7,7 @@ class Solution:
             ch = s[i]
             last_seen[ch] = i
 
-            for value in last_seen.values():
+            for key,value in last_seen.items():
                 total += value +1
 
         return total
