@@ -3,8 +3,10 @@ class Solution:
         seen = defaultdict(list)
 
         for word in strs:
-            sorted_word = ''.join(sorted(word))
-            seen[sorted_word].append(word)
+            count = [0]*26
+            for c in word:
+                count[ord(c) - ord('a')]+=1
+            seen[tuple(count)].append(word)
 
         return list(seen.values())
         
